@@ -41,6 +41,40 @@ function gcs_theme_setup() {
 }
 add_action( 'after_setup_theme', 'gcs_theme_setup' );
 
+function gcs_ensure_privacy_policy_page() {
+	if ( ! current_user_can( 'manage_options' ) || get_option( 'wp_page_for_privacy_policy' ) ) {
+		return;
+	}
+
+	$policy_page = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
+
+	if ( $policy_page ) {
+		if ( 'publish' === $policy_page->post_status ) {
+			update_option( 'wp_page_for_privacy_policy', $policy_page->ID );
+		}
+
+		return;
+	}
+
+	$page_id = wp_insert_post(
+		array(
+			'post_title'  => __( 'Privacy Policy', 'game-cure-studio' ),
+			'post_name'   => 'privacy-policy',
+			'post_status' => 'publish',
+			'post_type'   => 'page',
+		),
+		true
+	);
+
+	if ( is_wp_error( $page_id ) ) {
+		error_log( 'Game Cure Studio: Could not create the Privacy Policy page. ' . $page_id->get_error_message() );
+		return;
+	}
+
+	update_option( 'wp_page_for_privacy_policy', $page_id );
+}
+add_action( 'admin_init', 'gcs_ensure_privacy_policy_page' );
+
 function gcs_enqueue_assets() {
 	$theme = wp_get_theme();
 
