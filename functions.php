@@ -61,6 +61,15 @@ function gcs_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'gcs_enqueue_assets' );
 
+function gcs_front_page_document_title( $title ) {
+	if ( is_front_page() ) {
+		return __( 'GameCureSite - Cures Boredom', 'game-cure-studio' );
+	}
+
+	return $title;
+}
+add_filter( 'pre_get_document_title', 'gcs_front_page_document_title', 20 );
+
 function gcs_primary_menu_fallback() {
 	?>
 	<ul class="nav-links">

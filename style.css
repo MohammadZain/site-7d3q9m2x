@@ -3,7 +3,7 @@ Theme Name: Game Cure Studio
 Theme URI: https://gamecurestudio.com/
 Author: Game Cure Studio 3D
 Description: A responsive studio landing page for Game Cure Studio and its mobile games.
-Version: 1.0.4
+Version: 1.0.5
 Update URI: https://github.com/MohammadZain/site-7d3q9m2x
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -11,9 +11,9 @@ Text Domain: game-cure-studio
 */
 
 :root {
-	--gcs-ink: #080d0b;
-	--gcs-panel: #111a16;
-	--gcs-panel-light: #18241f;
+	--gcs-ink: #000000;
+	--gcs-panel: #080b09;
+	--gcs-panel-light: #121613;
 	--gcs-paper: #f5faf7;
 	--gcs-muted: #a7b8b0;
 	--gcs-accent: #00e5a0;
@@ -76,7 +76,7 @@ svg {
 	position: relative;
 	z-index: 5;
 	border-bottom: 1px solid var(--gcs-line);
-	background: rgba(8, 11, 16, 0.92);
+	background: rgba(0, 0, 0, 0.94);
 }
 
 .header-inner {
@@ -327,7 +327,7 @@ svg {
 	gap: 12px;
 	border: 1px solid var(--gcs-line);
 	border-radius: 12px;
-	background: rgba(17, 23, 32, 0.92);
+	background: rgba(8, 12, 10, 0.94);
 	box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35);
 }
 
@@ -408,7 +408,7 @@ svg {
 	position: relative;
 	overflow: hidden;
 	aspect-ratio: 1.72;
-	background: #111a24;
+	background: #070a08;
 }
 
 .game-art img {
@@ -429,7 +429,7 @@ svg {
 	padding: 6px 10px;
 	border: 1px solid rgba(255, 255, 255, 0.18);
 	border-radius: 5px;
-	background: rgba(8, 11, 16, 0.72);
+	background: rgba(0, 0, 0, 0.78);
 	color: #fff;
 	font-size: 9px;
 	font-weight: 800;
@@ -483,6 +483,21 @@ svg {
 	border-top: 1px solid var(--gcs-line);
 }
 
+.game-screenshots {
+	display: grid;
+	padding: 0 25px 24px;
+	gap: 9px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.game-screenshots img {
+	width: 100%;
+	aspect-ratio: 1.78;
+	border: 1px solid var(--gcs-line);
+	border-radius: 8px;
+	object-fit: cover;
+}
+
 .game-platform {
 	color: #c0c6ce;
 	font-size: 11px;
@@ -503,7 +518,7 @@ svg {
 
 .about-section {
 	background:
-		linear-gradient(90deg, rgba(17, 23, 32, 0.96), rgba(17, 23, 32, 0.75)),
+		linear-gradient(90deg, rgba(8, 12, 10, 0.96), rgba(8, 12, 10, 0.75)),
 		radial-gradient(ellipse at 90% 50%, rgba(99, 239, 196, 0.12), transparent 40%);
 }
 
@@ -524,7 +539,7 @@ svg {
 	background:
 		linear-gradient(135deg, rgba(0, 229, 160, 0.1), transparent 52%),
 		linear-gradient(315deg, rgba(99, 239, 196, 0.1), transparent 50%),
-		#0d131b;
+		#050706;
 }
 
 .about-mark::before,
@@ -599,7 +614,7 @@ svg {
 	border-radius: var(--gcs-radius);
 	background:
 		radial-gradient(ellipse at 92% 20%, rgba(0, 229, 160, 0.18), transparent 35%),
-		linear-gradient(110deg, #151b24, #10151d);
+		linear-gradient(110deg, #111713, #070a08);
 }
 
 .cta-panel::after {
@@ -633,7 +648,7 @@ svg {
 
 .site-footer {
 	border-top: 1px solid var(--gcs-line);
-	background: #07090d;
+	background: #000000;
 }
 
 .footer-main {
@@ -763,7 +778,7 @@ svg {
 		padding: 18px;
 		align-items: stretch;
 		border-bottom: 1px solid var(--gcs-line);
-		background: #0b1017;
+		background: #050706;
 	}
 
 	.primary-navigation.is-open {
