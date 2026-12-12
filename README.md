@@ -3,6 +3,7 @@
 A responsive classic WordPress theme for the Game Cure Studio 3D landing page. It includes the supplied studio logo, a black-and-teal palette, square Google Play app icons, a custom home page, and mobile navigation.
 
 The public source repository is [site-7d3q9m2x](https://github.com/MohammadZain/site-7d3q9m2x). The theme checks its latest GitHub release and offers newer versions through the WordPress theme updater, with a short cache for release discovery.
+Use **Appearance → Themes → Check for theme updates** to bypass cached release data and force an immediate GitHub check.
 
 ## Install
 

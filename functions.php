@@ -81,25 +81,37 @@ function gcs_primary_menu_fallback() {
 }
 
 function gcs_github_feed_cache_lifetime( $seconds, $url ) {
-	if ( 'https://github.com/MohammadZain/site-7d3q9m2x/releases.atom' === $url ) {
+	if ( 0 === strpos( $url, 'https://github.com/MohammadZain/site-7d3q9m2x/releases.atom' ) ) {
 		return 5 * MINUTE_IN_SECONDS;
 	}
 
 	return $seconds;
 }
 
-function gcs_get_latest_github_release() {
-	$release = get_transient( 'gcs_github_latest_release' );
-
-	if ( false !== $release ) {
-		return $release;
+function gcs_get_latest_github_release( $force_refresh = false ) {
+	if ( $force_refresh ) {
+		delete_transient( 'gcs_github_latest_release' );
+		delete_transient( 'gcs_github_update_failure' );
+		delete_transient( 'gcs_github_update_error' );
 	}
 
-	if ( get_transient( 'gcs_github_update_failure' ) ) {
-		return false;
+	if ( ! $force_refresh ) {
+		$release = get_transient( 'gcs_github_latest_release' );
+
+		if ( false !== $release ) {
+			return $release;
+		}
+
+		if ( get_transient( 'gcs_github_update_failure' ) ) {
+			return false;
+		}
 	}
 
 	$feed_url = 'https://github.com/MohammadZain/site-7d3q9m2x/releases.atom';
+	if ( $force_refresh ) {
+		$feed_url = add_query_arg( 'gcs_check', wp_generate_uuid4(), $feed_url );
+	}
+
 	add_filter( 'wp_feed_cache_transient_lifetime', 'gcs_github_feed_cache_lifetime', 10, 2 );
 	$feed = fetch_feed( $feed_url );
 	remove_filter( 'wp_feed_cache_transient_lifetime', 'gcs_github_feed_cache_lifetime', 10 );
@@ -164,13 +176,18 @@ function gcs_filter_theme_updates( $transient ) {
 		return $transient;
 	}
 
-	$release = gcs_get_latest_github_release();
+	$force_refresh = '1' === get_transient( 'gcs_github_force_update_check' );
+	$release       = gcs_get_latest_github_release( $force_refresh );
 
 	if ( ! is_array( $release ) || empty( $release['version'] ) || empty( $release['package'] ) ) {
 		return $transient;
 	}
 
 	if ( version_compare( $release['version'], $theme->get( 'Version' ), '>' ) ) {
+		if ( ! isset( $transient->response ) || ! is_array( $transient->response ) ) {
+			$transient->response = array();
+		}
+
 		$transient->response[ $stylesheet ] = array(
 			'theme'       => $stylesheet,
 			'new_version' => $release['version'],
@@ -183,9 +200,38 @@ function gcs_filter_theme_updates( $transient ) {
 }
 add_filter( 'pre_set_site_transient_update_themes', 'gcs_filter_theme_updates' );
 
+function gcs_force_github_theme_update_check() {
+	if ( ! current_user_can( 'update_themes' ) ) {
+		wp_die( esc_html__( 'You are not allowed to check theme updates.', 'game-cure-studio' ) );
+	}
+
+	check_admin_referer( 'gcs_check_theme_updates' );
+	delete_site_transient( 'update_themes' );
+	set_transient( 'gcs_github_force_update_check', '1', 2 * MINUTE_IN_SECONDS );
+
+	wp_update_themes();
+
+	delete_transient( 'gcs_github_force_update_check' );
+	wp_safe_redirect( add_query_arg( 'gcs_update_checked', '1', admin_url( 'themes.php' ) ) );
+	exit;
+}
+add_action( 'admin_post_gcs_check_theme_updates', 'gcs_force_github_theme_update_check' );
+
 function gcs_github_update_admin_notice() {
 	if ( ! current_user_can( 'update_themes' ) ) {
 		return;
+	}
+
+	$screen = get_current_screen();
+
+	if ( ! $screen || ! in_array( $screen->id, array( 'themes', 'update-core' ), true ) ) {
+		return;
+	}
+
+	if ( isset( $_GET['gcs_update_checked'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['gcs_update_checked'] ) ) ) {
+		echo '<div class="notice notice-success"><p>';
+		esc_html_e( 'Theme update check complete. Check the theme card or Dashboard → Updates for available updates.', 'game-cure-studio' );
+		echo '</p></div>';
 	}
 
 	$message = get_transient( 'gcs_github_update_error' );
@@ -196,5 +242,17 @@ function gcs_github_update_admin_notice() {
 			esc_html( sprintf( __( 'Game Cure Studio theme updates: %s', 'game-cure-studio' ), $message ) )
 		);
 	}
+
+	$check_url = wp_nonce_url(
+		admin_url( 'admin-post.php?action=gcs_check_theme_updates' ),
+		'gcs_check_theme_updates'
+	);
+
+	printf(
+		'<div class="notice notice-info"><p>%1$s <a class="button button-secondary" href="%2$s">%3$s</a></p></div>',
+		esc_html__( 'Check GitHub now to look for a Game Cure Studio theme update.', 'game-cure-studio' ),
+		esc_url( $check_url ),
+		esc_html__( 'Check for theme updates', 'game-cure-studio' )
+	);
 }
 add_action( 'admin_notices', 'gcs_github_update_admin_notice' );
