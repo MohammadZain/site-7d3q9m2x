@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+	<title id="title">Phantom Combat mission</title>
+	<desc id="desc">Original tactical night illustration with a silhouetted operative overlooking a futuristic city.</desc>
+	<defs>
+		<linearGradient id="night" x2="0" y2="1">
+			<stop stop-color="#091a2b"/>
+			<stop offset=".62" stop-color="#174456"/>
+			<stop offset="1" stop-color="#09121c"/>
+		</linearGradient>
+		<linearGradient id="mist" x2="1">
+			<stop stop-color="#4ce0d4" stop-opacity="0"/>
+			<stop offset=".5" stop-color="#4ce0d4" stop-opacity=".48"/>
+			<stop offset="1" stop-color="#4ce0d4" stop-opacity="0"/>
+		</linearGradient>
+		<linearGradient id="visor" x2="1" y2="1">
+			<stop stop-color="#82fff0"/>
+			<stop offset="1" stop-color="#39a4c0"/>
+		</linearGradient>
+		<filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+	</defs>
+	<rect width="900" height="600" fill="url(#night)"/>
+	<circle cx="695" cy="145" r="100" fill="#68e6d9" opacity=".14" filter="url(#blur)"/>
+	<path d="M0 278h91v152H0zm81-79h81v229H81zm74 43h93v187h-93zm93-115h93v302h-93zm85 65h77v237h-77zm74-95h99v332h-99zm93 59h84v273h-84zm80-83h92v356h-92zm85 129h93v227h-93zm85-49h68v276h-68z" fill="#0b1621"/>
+	<g fill="#53d9ce" opacity=".62">
+		<path d="M111 221h10v20h-10zm28 0h10v20h-10zm143-159h11v22h-11zm28 0h11v22h-11zm142 91h11v22h-11zm30 0h11v22h-11zm111 31h11v22h-11zm30 0h11v22h-11zm108-71h11v22h-11zm30 0h11v22h-11zm78 143h11v22h-11z"/>
+	</g>
+	<path d="M0 410q185-48 340 9t298-5q149-63 262-4v190H0z" fill="#08111a"/>
+	<path d="M0 412q220-58 447 0t453-15" fill="none" stroke="url(#mist)" stroke-width="18" opacity=".7"/>
+	<path d="M0 500h900" stroke="#4cd8ce" stroke-opacity=".14" stroke-width="2"/>
+	<path d="M73 536h754" stroke="#4cd8ce" stroke-opacity=".12" stroke-width="2"/>
+	<g transform="translate(290 150)">
+		<path d="M130 105q-5-67 58-93 44 14 54 68l-20 62-77 10z" fill="#131b24" stroke="#263b46" stroke-width="5"/>
+		<path d="m154 75 82-6-4 26-75 9z" fill="url(#visor)" opacity=".9"/>
+		<path d="M105 150q77-33 144 5l57 96 10 151H78l3-148z" fill="#101821" stroke="#263b46" stroke-width="6"/>
+		<path d="m108 158-42 22-38 120 33 12 60-101zm140 0 50 21 51 115-31 16-70-94z" fill="#141e27" stroke="#263b46" stroke-width="5"/>
+		<path d="m174 161 51 3 35 71-52 35-57-45z" fill="#1e303b"/>
+		<path d="M147 245h100v30H147z" fill="#263e4b"/>
+		<path d="M87 353h78v86H63zm112 0h79l25 86h-96z" fill="#101821" stroke="#263b46" stroke-width="5"/>
+		<path d="m305 251 42-7 53 73-25 16-63-42z" fill="#17232d"/>
+		<path d="m375 300 38-17 88 16 11 15-97 5z" fill="#111a24" stroke="#31444e" stroke-width="5"/>
+		<path d="m503 299 43-5 5 11-45 8z" fill="#80f2e4"/>
+	</g>
+	<path d="M0 0h900v600H0z" fill="none" stroke="#a9f3ea" stroke-opacity=".13" stroke-width="2"/>
+</svg>

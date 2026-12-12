@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+	<title id="title">CHASE night drive</title>
+	<desc id="desc">Original neon city illustration with a sports car speeding down a road.</desc>
+	<defs>
+		<linearGradient id="sky" x2="0" y2="1">
+			<stop stop-color="#111c35"/>
+			<stop offset=".58" stop-color="#522438"/>
+			<stop offset="1" stop-color="#f16a43"/>
+		</linearGradient>
+		<linearGradient id="road" x2="0" y2="1">
+			<stop stop-color="#423449"/>
+			<stop offset="1" stop-color="#090c12"/>
+		</linearGradient>
+		<linearGradient id="car" x2="0" y2="1">
+			<stop stop-color="#ff9a67"/>
+			<stop offset="1" stop-color="#bd302e"/>
+		</linearGradient>
+		<radialGradient id="sun">
+			<stop stop-color="#ffb26f"/>
+			<stop offset="1" stop-color="#f15d50"/>
+		</radialGradient>
+		<filter id="glow">
+			<feGaussianBlur stdDeviation="12"/>
+		</filter>
+	</defs>
+	<rect width="900" height="600" fill="url(#sky)"/>
+	<circle cx="650" cy="210" r="95" fill="url(#sun)" opacity=".85"/>
+	<circle cx="650" cy="210" r="125" fill="#ff704e" opacity=".28" filter="url(#glow)"/>
+	<g fill="#101726">
+		<path d="M0 245h85v170H0zm75-66h91v236H75zm95 95h112v145H170zm103-113h95v258h-95zm103 63h82v195h-82zm74-97h107v292H450zm113 113h97v179h-97zm101-75h98v254h-98zm102 64h70v190h-70z"/>
+	</g>
+	<g fill="#ffbc75" opacity=".68">
+		<path d="M97 202h13v23H97zm28 0h13v23h-13zm169-15h14v22h-14zm27 0h14v22h-14zm148-70h14v24h-14zm30 0h14v24h-14zm117 148h14v24h-14zm31 0h14v24h-14zm116-66h14v24h-14zm31 0h14v24h-14z"/>
+	</g>
+	<path d="M350 352h200l350 248H0z" fill="url(#road)"/>
+	<path d="M442 352h16l38 248h-34z" fill="#ffb75d" opacity=".8"/>
+	<path d="M0 445 342 352h17L76 600H0zm900 0-342-93h-17l283 241h76z" fill="#ff604f" opacity=".42"/>
+	<path d="M410 416h20l-5 24h-20zm-14 66h34l-7 32h-35zm-13 93h52l-4 25h-52z" fill="#ffebba" opacity=".86"/>
+	<ellipse cx="451" cy="482" rx="162" ry="33" fill="#ff573d" opacity=".3" filter="url(#glow)"/>
+	<g transform="translate(255 340)">
+		<path d="m66 113 27-48q19-35 64-43l112-17q35-5 67 22l42 42 46 15q14 5 18 21l8 40H38l10-25q4-7 18-7z" fill="url(#car)" stroke="#ffb37c" stroke-width="4"/>
+		<path d="m174 35 103-16q27-4 49 17l30 32H146z" fill="#182a3c" stroke="#fd9c72" stroke-width="4"/>
+		<path d="m65 118 54-3-10 23H47zm325 1 43-3 7 22h-44z" fill="#fff0b7"/>
+		<path d="M72 166h328" stroke="#5c2026" stroke-width="8"/>
+		<circle cx="115" cy="165" r="30" fill="#080d15" stroke="#64717e" stroke-width="7"/>
+		<circle cx="355" cy="165" r="30" fill="#080d15" stroke="#64717e" stroke-width="7"/>
+		<circle cx="115" cy="165" r="10" fill="#ff936d"/>
+		<circle cx="355" cy="165" r="10" fill="#ff936d"/>
+	</g>
+	<g fill="#ff634c" opacity=".7">
+		<path d="M72 376h7v77h-7zm747-77h8v86h-8z"/>
+		<circle cx="76" cy="366" r="10"/>
+		<circle cx="823" cy="288" r="11"/>
+	</g>
+	<path d="M0 566h900v34H0z" fill="#080b10" opacity=".42"/>
+</svg>

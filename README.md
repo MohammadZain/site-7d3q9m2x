@@ -1,0 +1,22 @@
+# Game Cure Studio WordPress Theme
+
+A responsive classic WordPress theme for the Game Cure Studio 3D landing page. It includes a custom home page, game cards for CHASE and Phantom Combat, mobile navigation, and original SVG artwork.
+
+The public source repository is [mobile-arcade-landing-theme-4e8c1a7d](https://github.com/MohammadZain/mobile-arcade-landing-theme-4e8c1a7d). The theme checks its latest GitHub release and offers newer versions through the WordPress theme updater.
+
+## Install
+
+1. Zip the `game-cure-studio` folder, or upload it to `wp-content/themes/` with your hosting File Manager.
+2. In WordPress, open **Appearance → Themes** and activate **Game Cure Studio**.
+3. Optionally add a custom logo or set a WordPress menu under **Appearance → Customize** or **Appearance → Menus**.
+4. Visit the site homepage. The theme displays the studio landing page automatically.
+
+The theme requires WordPress 6.0+ and PHP 7.4+. It has no plugin or database requirements beyond WordPress itself.
+
+## Publishing an update
+
+1. Update the `Version` value in `style.css`.
+2. Commit and push the changes to the `main` branch.
+3. Create and push a matching version tag, for example `git tag v1.0.1` followed by `git push origin v1.0.1`.
+4. GitHub Actions verifies the tag, builds `game-cure-studio.zip`, and attaches it to a GitHub Release.
+5. In WordPress, enable **Automatic updates** for the theme under **Appearance → Themes** to install future releases automatically. Otherwise, WordPress will show the update as available.
