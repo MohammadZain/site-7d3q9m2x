@@ -79,7 +79,9 @@ $theme_uri = get_template_directory_uri();
 
 	<section class="section about-section" id="studio">
 		<div class="wrap about-grid">
-			<div class="about-mark" aria-hidden="true"><span class="about-monogram">GC</span></div>
+			<div class="about-mark">
+				<img class="about-full-logo" src="<?php echo esc_url( $theme_uri . '/assets/images/logo-main.png' ); ?>" alt="<?php esc_attr_e( 'Game Cure Studio logo', 'game-cure-studio' ); ?>" width="312" height="439" loading="lazy">
+			</div>
 			<div class="about-copy">
 				<span class="eyebrow"><?php esc_html_e( 'Meet the makers', 'game-cure-studio' ); ?></span>
 				<h2><?php esc_html_e( 'Small studio.', 'game-cure-studio' ); ?><br><?php esc_html_e( 'Big-play energy.', 'game-cure-studio' ); ?></h2>

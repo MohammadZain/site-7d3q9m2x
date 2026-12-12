@@ -22,7 +22,7 @@
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
 					<a class="brand-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-						<span class="brand-mark" aria-hidden="true">GC</span>
+						<img class="brand-logo-mark" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-mark.png' ); ?>" alt="" width="48" height="48">
 						<span><?php esc_html_e( 'GAME CURE', 'game-cure-studio' ); ?><strong><?php esc_html_e( 'STUDIO 3D', 'game-cure-studio' ); ?></strong></span>
 					</a>
 				<?php endif; ?>

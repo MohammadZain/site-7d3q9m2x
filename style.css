@@ -3,7 +3,7 @@ Theme Name: Game Cure Studio
 Theme URI: https://gamecurestudio.com/
 Author: Game Cure Studio 3D
 Description: A responsive studio landing page for Game Cure Studio and its mobile games.
-Version: 1.0.3
+Version: 1.0.4
 Update URI: https://github.com/MohammadZain/site-7d3q9m2x
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -11,13 +11,13 @@ Text Domain: game-cure-studio
 */
 
 :root {
-	--gcs-ink: #080b10;
-	--gcs-panel: #111720;
-	--gcs-panel-light: #18212d;
-	--gcs-paper: #f5f3ed;
-	--gcs-muted: #a7b0bd;
-	--gcs-orange: #ff613d;
-	--gcs-cyan: #62e5db;
+	--gcs-ink: #080d0b;
+	--gcs-panel: #111a16;
+	--gcs-panel-light: #18241f;
+	--gcs-paper: #f5faf7;
+	--gcs-muted: #a7b8b0;
+	--gcs-accent: #00e5a0;
+	--gcs-accent-light: #63efc4;
 	--gcs-line: rgba(255, 255, 255, 0.12);
 	--gcs-width: 1180px;
 	--gcs-radius: 20px;
@@ -105,17 +105,20 @@ svg {
 	letter-spacing: 0.22em;
 }
 
-.brand-mark {
-	display: grid;
-	width: 42px;
-	height: 42px;
-	place-items: center;
-	border: 1px solid rgba(255, 97, 61, 0.7);
-	border-radius: 13px 5px 13px 5px;
-	background: linear-gradient(145deg, rgba(255, 97, 61, 0.22), rgba(98, 229, 219, 0.08));
-	color: var(--gcs-orange);
-	font-size: 13px;
-	letter-spacing: 0.04em;
+.brand-logo-mark {
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+}
+
+.custom-logo-link {
+	display: block;
+	max-width: 180px;
+}
+
+.custom-logo {
+	width: auto;
+	max-height: 58px;
 }
 
 .primary-navigation {
@@ -142,7 +145,7 @@ svg {
 
 .primary-navigation a:hover,
 .primary-navigation a:focus-visible {
-	color: var(--gcs-cyan);
+	color: var(--gcs-accent-light);
 }
 
 .menu-toggle {
@@ -166,8 +169,8 @@ svg {
 	padding: 0 19px;
 	border: 1px solid transparent;
 	border-radius: 8px;
-	background: var(--gcs-orange);
-	color: #160b08;
+	background: var(--gcs-accent);
+	color: #06100c;
 	font-size: 13px;
 	font-weight: 800;
 	transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
@@ -176,8 +179,8 @@ svg {
 .header-cta:hover,
 .button:hover {
 	transform: translateY(-2px);
-	background: #ff795c;
-	color: #160b08;
+	background: #43efb8;
+	color: #06100c;
 }
 
 .button-secondary {
@@ -187,8 +190,8 @@ svg {
 }
 
 .button-secondary:hover {
-	border-color: rgba(98, 229, 219, 0.6);
-	background: rgba(98, 229, 219, 0.1);
+	border-color: rgba(99, 239, 196, 0.6);
+	background: rgba(99, 239, 196, 0.1);
 	color: var(--gcs-paper);
 }
 
@@ -202,7 +205,7 @@ svg {
 	padding: 86px 0 76px;
 	background:
 		radial-gradient(ellipse at 75% 42%, rgba(31, 92, 102, 0.18), transparent 36%),
-		radial-gradient(ellipse at 5% 90%, rgba(255, 97, 61, 0.08), transparent 35%);
+		radial-gradient(ellipse at 5% 90%, rgba(0, 229, 160, 0.08), transparent 35%);
 }
 
 .hero::after {
@@ -211,7 +214,7 @@ svg {
 	bottom: -360px;
 	width: 620px;
 	height: 620px;
-	border: 1px solid rgba(98, 229, 219, 0.08);
+	border: 1px solid rgba(99, 239, 196, 0.08);
 	border-radius: 50%;
 	content: "";
 	pointer-events: none;
@@ -230,7 +233,7 @@ svg {
 	display: inline-flex;
 	align-items: center;
 	gap: 9px;
-	color: var(--gcs-cyan);
+	color: var(--gcs-accent-light);
 	font-size: 10px;
 	font-weight: 800;
 	letter-spacing: 0.2em;
@@ -254,7 +257,7 @@ svg {
 }
 
 .hero h1 em {
-	color: var(--gcs-orange);
+	color: var(--gcs-accent);
 	font-style: normal;
 }
 
@@ -285,8 +288,8 @@ svg {
 	width: 8px;
 	height: 8px;
 	border-radius: 50%;
-	background: var(--gcs-cyan);
-	box-shadow: 0 0 14px rgba(98, 229, 219, 0.75);
+	background: var(--gcs-accent-light);
+	box-shadow: 0 0 14px rgba(99, 239, 196, 0.75);
 }
 
 .hero-art {
@@ -300,7 +303,7 @@ svg {
 	right: 2%;
 	width: 83%;
 	height: 83%;
-	border: 1px solid rgba(98, 229, 219, 0.25);
+	border: 1px solid rgba(99, 239, 196, 0.25);
 	border-radius: 50%;
 	content: "";
 	transform: rotate(-24deg) scaleY(0.55);
@@ -334,8 +337,8 @@ svg {
 	height: 38px;
 	place-items: center;
 	border-radius: 10px;
-	background: rgba(255, 97, 61, 0.14);
-	color: var(--gcs-orange);
+	background: rgba(0, 229, 160, 0.14);
+	color: var(--gcs-accent);
 	font-size: 20px;
 }
 
@@ -398,7 +401,7 @@ svg {
 
 .game-card:hover {
 	transform: translateY(-5px);
-	border-color: rgba(98, 229, 219, 0.38);
+	border-color: rgba(99, 239, 196, 0.38);
 }
 
 .game-art {
@@ -444,7 +447,7 @@ svg {
 	margin-bottom: 10px;
 	align-items: center;
 	gap: 9px;
-	color: var(--gcs-cyan);
+	color: var(--gcs-accent-light);
 	font-size: 10px;
 	font-weight: 800;
 	letter-spacing: 0.16em;
@@ -489,19 +492,19 @@ svg {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	color: var(--gcs-orange);
+	color: var(--gcs-accent);
 	font-size: 12px;
 	font-weight: 800;
 }
 
 .text-link:hover {
-	color: #ff927b;
+	color: #88f4d0;
 }
 
 .about-section {
 	background:
 		linear-gradient(90deg, rgba(17, 23, 32, 0.96), rgba(17, 23, 32, 0.75)),
-		radial-gradient(ellipse at 90% 50%, rgba(98, 229, 219, 0.12), transparent 40%);
+		radial-gradient(ellipse at 90% 50%, rgba(99, 239, 196, 0.12), transparent 40%);
 }
 
 .about-grid {
@@ -519,15 +522,15 @@ svg {
 	border: 1px solid var(--gcs-line);
 	border-radius: var(--gcs-radius);
 	background:
-		linear-gradient(135deg, rgba(255, 97, 61, 0.1), transparent 52%),
-		linear-gradient(315deg, rgba(98, 229, 219, 0.1), transparent 50%),
+		linear-gradient(135deg, rgba(0, 229, 160, 0.1), transparent 52%),
+		linear-gradient(315deg, rgba(99, 239, 196, 0.1), transparent 50%),
 		#0d131b;
 }
 
 .about-mark::before,
 .about-mark::after {
 	position: absolute;
-	border: 1px solid rgba(98, 229, 219, 0.18);
+	border: 1px solid rgba(99, 239, 196, 0.18);
 	border-radius: 50%;
 	content: "";
 	transform: rotate(-27deg) scaleY(0.56);
@@ -541,19 +544,16 @@ svg {
 .about-mark::after {
 	width: 60%;
 	height: 60%;
-	border-color: rgba(255, 97, 61, 0.25);
+	border-color: rgba(0, 229, 160, 0.25);
 	transform: rotate(30deg) scaleY(0.58);
 }
 
-.about-monogram {
+.about-full-logo {
 	position: relative;
 	z-index: 1;
-	color: var(--gcs-paper);
-	font-size: clamp(78px, 11vw, 128px);
-	font-weight: 900;
-	letter-spacing: -0.1em;
-	line-height: 1;
-	text-shadow: 8px 8px 0 rgba(255, 97, 61, 0.8);
+	width: min(230px, 70%);
+	max-height: 290px;
+	object-fit: contain;
 }
 
 .about-copy p {
@@ -576,7 +576,7 @@ svg {
 
 .studio-value {
 	padding: 13px 14px;
-	border-left: 2px solid var(--gcs-orange);
+	border-left: 2px solid var(--gcs-accent);
 	background: rgba(255, 255, 255, 0.035);
 	color: #d7dbe0;
 	font-size: 11px;
@@ -595,10 +595,10 @@ svg {
 	align-items: center;
 	justify-content: space-between;
 	gap: 30px;
-	border: 1px solid rgba(255, 97, 61, 0.28);
+	border: 1px solid rgba(0, 229, 160, 0.28);
 	border-radius: var(--gcs-radius);
 	background:
-		radial-gradient(ellipse at 92% 20%, rgba(255, 97, 61, 0.18), transparent 35%),
+		radial-gradient(ellipse at 92% 20%, rgba(0, 229, 160, 0.18), transparent 35%),
 		linear-gradient(110deg, #151b24, #10151d);
 }
 
@@ -661,7 +661,7 @@ svg {
 }
 
 .footer-links a:hover {
-	color: var(--gcs-cyan);
+	color: var(--gcs-accent-light);
 }
 
 .content-main {
@@ -685,7 +685,7 @@ svg {
 }
 
 .content-main a {
-	color: var(--gcs-cyan);
+	color: var(--gcs-accent-light);
 }
 
 .content-main .entry-meta {
@@ -717,7 +717,7 @@ svg {
 }
 
 :focus-visible {
-	outline: 2px solid var(--gcs-cyan);
+	outline: 2px solid var(--gcs-accent-light);
 	outline-offset: 4px;
 }
 
