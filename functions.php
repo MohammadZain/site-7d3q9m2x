@@ -75,6 +75,51 @@ function gcs_ensure_privacy_policy_page() {
 }
 add_action( 'admin_init', 'gcs_ensure_privacy_policy_page' );
 
+function gcs_register_app_ads_rewrite() {
+	add_rewrite_rule( '^app-ads\.txt$', 'index.php?gcs_app_ads=1', 'top' );
+}
+add_action( 'init', 'gcs_register_app_ads_rewrite' );
+
+function gcs_app_ads_query_var( $query_vars ) {
+	$query_vars[] = 'gcs_app_ads';
+	return $query_vars;
+}
+add_filter( 'query_vars', 'gcs_app_ads_query_var' );
+
+function gcs_flush_app_ads_rewrite_rules() {
+	if ( '1' === get_option( 'gcs_app_ads_rewrite_version' ) ) {
+		return;
+	}
+
+	flush_rewrite_rules( false );
+	update_option( 'gcs_app_ads_rewrite_version', '1' );
+}
+add_action( 'admin_init', 'gcs_flush_app_ads_rewrite_rules' );
+
+function gcs_serve_app_ads_file() {
+	if ( '1' !== get_query_var( 'gcs_app_ads' ) ) {
+		return;
+	}
+
+	$file_path = get_template_directory() . '/app-ads.txt';
+	$content   = file_get_contents( $file_path );
+
+	if ( false === $content ) {
+		error_log( 'Game Cure Studio: Could not read the app-ads.txt file.' );
+		status_header( 500 );
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		echo 'app-ads.txt is temporarily unavailable.';
+		exit;
+	}
+
+	nocache_headers();
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'X-Content-Type-Options: nosniff' );
+	echo $content;
+	exit;
+}
+add_action( 'template_redirect', 'gcs_serve_app_ads_file' );
+
 function gcs_enqueue_assets() {
 	$theme = wp_get_theme();
 
