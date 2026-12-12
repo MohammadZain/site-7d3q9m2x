@@ -17,7 +17,9 @@ $theme_uri = get_template_directory_uri();
 				<p class="hero-copy"><?php esc_html_e( 'We create action-packed mobile worlds made for quick escapes, big moments, and one-more-round kind of fun.', 'game-cure-studio' ); ?></p>
 				<div class="hero-actions">
 					<a class="button" href="#games"><?php esc_html_e( 'Explore our games', 'game-cure-studio' ); ?><span class="button-arrow" aria-hidden="true">↓</span></a>
-					<a class="button button-secondary" href="https://play.google.com/store/apps/dev?id=8291642527152064706&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Find us on Google Play', 'game-cure-studio' ); ?><span class="button-arrow" aria-hidden="true">↗</span></a>
+					<a class="google-play-badge-link" href="https://play.google.com/store/apps/dev?id=8291642527152064706&amp;hl=en" target="_blank" rel="noopener noreferrer">
+						<img class="google-play-badge" src="<?php echo esc_url( $theme_uri . '/assets/images/google-play-badge.png' ); ?>" alt="<?php esc_attr_e( 'Get it on Google Play', 'game-cure-studio' ); ?>" width="262" height="77">
+					</a>
 				</div>
 				<div class="hero-note"><span class="note-dot" aria-hidden="true"></span><?php esc_html_e( 'Made for mobile. Ready when you are.', 'game-cure-studio' ); ?></div>
 			</div>
@@ -104,7 +106,9 @@ $theme_uri = get_template_directory_uri();
 					<h2><?php esc_html_e( 'Choose a game. Start your story.', 'game-cure-studio' ); ?></h2>
 					<p><?php esc_html_e( 'Discover the Game Cure Studio collection on Google Play.', 'game-cure-studio' ); ?></p>
 				</div>
-				<a class="button" href="https://play.google.com/store/apps/dev?id=8291642527152064706&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Visit our Play Store', 'game-cure-studio' ); ?><span class="button-arrow" aria-hidden="true">↗</span></a>
+				<a class="google-play-badge-link" href="https://play.google.com/store/apps/dev?id=8291642527152064706&amp;hl=en" target="_blank" rel="noopener noreferrer">
+					<img class="google-play-badge" src="<?php echo esc_url( $theme_uri . '/assets/images/google-play-badge.png' ); ?>" alt="<?php esc_attr_e( 'Get it on Google Play', 'game-cure-studio' ); ?>" width="262" height="77" loading="lazy" decoding="async">
+				</a>
 			</div>
 		</div>
 	</section>
