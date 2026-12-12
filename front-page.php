@@ -22,7 +22,7 @@ $theme_uri = get_template_directory_uri();
 				<div class="hero-note"><span class="note-dot" aria-hidden="true"></span><?php esc_html_e( 'Made for mobile. Ready when you are.', 'game-cure-studio' ); ?></div>
 			</div>
 			<div class="hero-art">
-				<img src="https://play-lh.googleusercontent.com/YhmFzLcHcrtwi5SWSXH66lBHi5t1napjm3tmNvXyWJloHOXVVdQowGbhK6OEnmEiCSOvYRMbpJk1MojKkXAk=s0-br30" alt="<?php esc_attr_e( 'CHASE feature image from Google Play', 'game-cure-studio' ); ?>" width="600" height="300" fetchpriority="high">
+				<img src="https://play-lh.googleusercontent.com/YhmFzLcHcrtwi5SWSXH66lBHi5t1napjm3tmNvXyWJloHOXVVdQowGbhK6OEnmEiCSOvYRMbpJk1MojKkXAk=s512-rw" alt="<?php esc_attr_e( 'CHASE app icon from Google Play', 'game-cure-studio' ); ?>" width="512" height="512" fetchpriority="high">
 				<div class="hero-sticker">
 					<span class="sticker-icon" aria-hidden="true">⌁</span>
 					<div><span><?php esc_html_e( 'Featured game', 'game-cure-studio' ); ?></span><strong><?php esc_html_e( 'CHASE: Cops Chase Simulator', 'game-cure-studio' ); ?></strong></div>
@@ -44,7 +44,7 @@ $theme_uri = get_template_directory_uri();
 			<div class="games-grid">
 				<article class="game-card">
 					<div class="game-art">
-						<img src="https://play-lh.googleusercontent.com/hvxr2JFaL2vdJCb4HmTWUi-p3vhjc01XBmksu5u1vy3Kn02byRkLe-NwcsfI0SH_c4p66RzlMAUqZzujDvdy4g=w526-h296-rw" alt="<?php esc_attr_e( 'CHASE gameplay screenshot from Google Play', 'game-cure-studio' ); ?>" width="526" height="296" loading="lazy">
+						<img src="https://play-lh.googleusercontent.com/YhmFzLcHcrtwi5SWSXH66lBHi5t1napjm3tmNvXyWJloHOXVVdQowGbhK6OEnmEiCSOvYRMbpJk1MojKkXAk=s512-rw" alt="<?php esc_attr_e( 'CHASE app icon from Google Play', 'game-cure-studio' ); ?>" width="512" height="512" loading="lazy">
 						<span class="game-badge"><?php esc_html_e( 'Arcade driving', 'game-cure-studio' ); ?></span>
 					</div>
 					<div class="game-info">
@@ -56,15 +56,11 @@ $theme_uri = get_template_directory_uri();
 							<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.carchasesim&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
 						</div>
 					</div>
-					<div class="game-screenshots" aria-label="<?php esc_attr_e( 'More CHASE screenshots from Google Play', 'game-cure-studio' ); ?>">
-						<img src="https://play-lh.googleusercontent.com/COhP868MzCWBNJ-MeUA_q5pP0bKVlJZk8ouj7_k9KurpVRCHIqWrOv00yYPtu1SwA7IimYYnZL5L38lMcq63AA=w526-h296-rw" alt="<?php esc_attr_e( 'CHASE gameplay screenshot', 'game-cure-studio' ); ?>" width="526" height="296" loading="lazy">
-						<img src="https://play-lh.googleusercontent.com/1vK-kcAwj9HgT46OnQeuAqSrNKRe2vnl7TTtUhq8TJK3RsEZfm_JV2diJ5FWAhmlWpQxEvbVXWoQz4CrdV2HVg=w526-h296-rw" alt="<?php esc_attr_e( 'CHASE gameplay screenshot', 'game-cure-studio' ); ?>" width="526" height="296" loading="lazy">
-					</div>
 				</article>
 
 				<article class="game-card">
 					<div class="game-art">
-						<img src="https://play-lh.googleusercontent.com/4aTqhUvyU_x69REBKMyNwfgDpFjYuul2c0ZHLT27t5weNYjIvoy95qFIXv-15f9bjwJiuFWjeb2Vt8hbZcL7Fw=w526-h296-rw" alt="<?php esc_attr_e( 'Phantom Combat gameplay screenshot from Google Play', 'game-cure-studio' ); ?>" width="526" height="296" loading="lazy">
+						<img src="https://play-lh.googleusercontent.com/Wd1eTqymHEAN5sbaSTb0fKhR_h6G8Ud85Oi2mljtZN1WliJeCvj_bWANkSPXquN3TM2Y2QGvwfPhsWYoXqdD=s512-rw" alt="<?php esc_attr_e( 'Phantom Combat app icon from Google Play', 'game-cure-studio' ); ?>" width="512" height="512" loading="lazy">
 						<span class="game-badge"><?php esc_html_e( 'Offline FPS', 'game-cure-studio' ); ?></span>
 					</div>
 					<div class="game-info">
@@ -75,10 +71,6 @@ $theme_uri = get_template_directory_uri();
 							<span class="game-platform"><?php esc_html_e( 'Offline play available', 'game-cure-studio' ); ?></span>
 							<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.bio.ops.commando&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
 						</div>
-					</div>
-					<div class="game-screenshots" aria-label="<?php esc_attr_e( 'More Phantom Combat screenshots from Google Play', 'game-cure-studio' ); ?>">
-						<img src="https://play-lh.googleusercontent.com/WRL0kCwSBzNYSLET8ii7SSMFtL2GyXVYSV2Ye4lJDka1INgsBvwlOvL1q2GGUMSkCQK2CrHxF84HOcKPby41mg=w526-h296-rw" alt="<?php esc_attr_e( 'Phantom Combat gameplay screenshot', 'game-cure-studio' ); ?>" width="526" height="296" loading="lazy">
-						<img src="https://play-lh.googleusercontent.com/WNHoFiowrmR6kZt_fi7kODZO9XJBfRL_nblh62QXCdPjTITUmoti-MMJ5jwN7sl0lKMDOzt6RJlU-DJc1zQG=w526-h296-rw" alt="<?php esc_attr_e( 'Phantom Combat gameplay screenshot', 'game-cure-studio' ); ?>" width="526" height="296" loading="lazy">
 					</div>
 				</article>
 			</div>
