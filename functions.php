@@ -82,7 +82,7 @@ function gcs_get_latest_github_release() {
 		return false;
 	}
 
-	$feed = fetch_feed( 'https://github.com/MohammadZain/gamecurewebsite/releases.atom' );
+	$feed = fetch_feed( 'https://github.com/MohammadZain/site-7d3q9m2x/releases.atom' );
 
 	if ( is_wp_error( $feed ) ) {
 		gcs_set_github_update_error( $feed->get_error_message() );
@@ -99,7 +99,7 @@ function gcs_get_latest_github_release() {
 	$release_url   = esc_url_raw( $items[0]->get_permalink() );
 	$release_parts = wp_parse_url( $release_url );
 	$release_path  = isset( $release_parts['path'] ) ? $release_parts['path'] : '';
-	$tag_prefix    = '/MohammadZain/gamecurewebsite/releases/tag/';
+	$tag_prefix    = '/MohammadZain/site-7d3q9m2x/releases/tag/';
 
 	if ( empty( $release_parts['host'] ) || 'github.com' !== $release_parts['host'] || 0 !== strpos( $release_path, $tag_prefix ) ) {
 		gcs_set_github_update_error( __( 'The latest GitHub release feed returned an unexpected release URL.', 'game-cure-studio' ) );
@@ -117,7 +117,7 @@ function gcs_get_latest_github_release() {
 	$release = array(
 		'version' => sanitize_text_field( $version ),
 		'url'     => $release_url,
-		'package' => 'https://github.com/MohammadZain/gamecurewebsite/releases/download/' . rawurlencode( $tag ) . '/game-cure-studio.zip',
+		'package' => 'https://github.com/MohammadZain/site-7d3q9m2x/releases/download/' . rawurlencode( $tag ) . '/game-cure-studio.zip',
 	);
 
 	set_transient( 'gcs_github_latest_release', $release, 30 * MINUTE_IN_SECONDS );

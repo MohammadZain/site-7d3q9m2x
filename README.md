@@ -2,7 +2,7 @@
 
 A responsive classic WordPress theme for the Game Cure Studio 3D landing page. It includes a custom home page, game cards for CHASE and Phantom Combat, mobile navigation, and original SVG artwork.
 
-The public source repository is [gamecurewebsite](https://github.com/MohammadZain/gamecurewebsite). The theme checks its latest GitHub release and offers newer versions through the WordPress theme updater.
+The public source repository is [site-7d3q9m2x](https://github.com/MohammadZain/site-7d3q9m2x). The theme checks its latest GitHub release and offers newer versions through the WordPress theme updater.
 
 ## Install
 
