@@ -80,6 +80,14 @@ function gcs_primary_menu_fallback() {
 	<?php
 }
 
+function gcs_github_feed_cache_lifetime( $seconds, $url ) {
+	if ( 'https://github.com/MohammadZain/site-7d3q9m2x/releases.atom' === $url ) {
+		return 5 * MINUTE_IN_SECONDS;
+	}
+
+	return $seconds;
+}
+
 function gcs_get_latest_github_release() {
 	$release = get_transient( 'gcs_github_latest_release' );
 
@@ -91,7 +99,10 @@ function gcs_get_latest_github_release() {
 		return false;
 	}
 
-	$feed = fetch_feed( 'https://github.com/MohammadZain/site-7d3q9m2x/releases.atom' );
+	$feed_url = 'https://github.com/MohammadZain/site-7d3q9m2x/releases.atom';
+	add_filter( 'wp_feed_cache_transient_lifetime', 'gcs_github_feed_cache_lifetime', 10, 2 );
+	$feed = fetch_feed( $feed_url );
+	remove_filter( 'wp_feed_cache_transient_lifetime', 'gcs_github_feed_cache_lifetime', 10 );
 
 	if ( is_wp_error( $feed ) ) {
 		gcs_set_github_update_error( $feed->get_error_message() );
@@ -129,7 +140,7 @@ function gcs_get_latest_github_release() {
 		'package' => 'https://github.com/MohammadZain/site-7d3q9m2x/releases/download/' . rawurlencode( $tag ) . '/game-cure-studio.zip',
 	);
 
-	set_transient( 'gcs_github_latest_release', $release, 30 * MINUTE_IN_SECONDS );
+	set_transient( 'gcs_github_latest_release', $release, 5 * MINUTE_IN_SECONDS );
 	delete_transient( 'gcs_github_update_failure' );
 	delete_transient( 'gcs_github_update_error' );
 
