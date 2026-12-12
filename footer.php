@@ -21,9 +21,7 @@
 				<a href="<?php echo esc_url( home_url( '/#games' ) ); ?>"><?php esc_html_e( 'Our games', 'game-cure-studio' ); ?></a>
 				<a href="<?php echo esc_url( home_url( '/#studio' ) ); ?>"><?php esc_html_e( 'About the studio', 'game-cure-studio' ); ?></a>
 				<?php $privacy_policy_url = get_privacy_policy_url(); ?>
-				<?php if ( $privacy_policy_url ) : ?>
-					<a href="<?php echo esc_url( $privacy_policy_url ); ?>"><?php esc_html_e( 'Privacy Policy', 'game-cure-studio' ); ?></a>
-				<?php endif; ?>
+				<a href="<?php echo esc_url( $privacy_policy_url ? $privacy_policy_url : home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'game-cure-studio' ); ?></a>
 			</div>
 		</div>
 	</footer>
