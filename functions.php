@@ -82,54 +82,42 @@ function gcs_get_latest_github_release() {
 		return false;
 	}
 
-	$response = wp_remote_get(
-		'https://api.github.com/repos/MohammadZain/mobile-arcade-landing-theme-4e8c1a7d/releases/latest',
-		array(
-			'timeout' => 10,
-			'headers' => array(
-				'Accept'     => 'application/vnd.github+json',
-				'User-Agent' => 'Game-Cure-Studio-WordPress-Theme',
-			),
-		)
-	);
+	$feed = fetch_feed( 'https://github.com/MohammadZain/mobile-arcade-landing-theme-4e8c1a7d/releases.atom' );
 
-	if ( is_wp_error( $response ) ) {
-		gcs_set_github_update_error( $response->get_error_message() );
+	if ( is_wp_error( $feed ) ) {
+		gcs_set_github_update_error( $feed->get_error_message() );
 		return false;
 	}
 
-	$status_code = wp_remote_retrieve_response_code( $response );
-	$data        = json_decode( wp_remote_retrieve_body( $response ), true );
+	$items = $feed->get_items( 0, 1 );
 
-	if ( 200 !== $status_code || ! is_array( $data ) || empty( $data['tag_name'] ) || empty( $data['html_url'] ) || empty( $data['assets'] ) ) {
-		$message = 404 === $status_code
-			? __( 'No published GitHub release was found yet.', 'game-cure-studio' )
-			: sprintf(
-				/* translators: %d: HTTP status code from GitHub. */
-				__( 'GitHub release check failed with HTTP status %d.', 'game-cure-studio' ),
-				absint( $status_code )
-			);
-		gcs_set_github_update_error( $message );
+	if ( empty( $items ) || ! is_object( $items[0] ) ) {
+		gcs_set_github_update_error( __( 'No published GitHub release was found yet.', 'game-cure-studio' ) );
 		return false;
 	}
 
-	$package_url = '';
-	foreach ( $data['assets'] as $asset ) {
-		if ( isset( $asset['name'], $asset['browser_download_url'] ) && 'game-cure-studio.zip' === $asset['name'] ) {
-			$package_url = esc_url_raw( $asset['browser_download_url'] );
-			break;
-		}
+	$release_url   = esc_url_raw( $items[0]->get_permalink() );
+	$release_parts = wp_parse_url( $release_url );
+	$release_path  = isset( $release_parts['path'] ) ? $release_parts['path'] : '';
+	$tag_prefix    = '/MohammadZain/mobile-arcade-landing-theme-4e8c1a7d/releases/tag/';
+
+	if ( empty( $release_parts['host'] ) || 'github.com' !== $release_parts['host'] || 0 !== strpos( $release_path, $tag_prefix ) ) {
+		gcs_set_github_update_error( __( 'The latest GitHub release feed returned an unexpected release URL.', 'game-cure-studio' ) );
+		return false;
 	}
 
-	if ( empty( $package_url ) ) {
-		gcs_set_github_update_error( __( 'The latest GitHub release is missing the installable theme ZIP.', 'game-cure-studio' ) );
+	$tag     = rawurldecode( wp_basename( $release_path ) );
+	$version = preg_replace( '/^v/i', '', $tag );
+
+	if ( empty( $version ) ) {
+		gcs_set_github_update_error( __( 'The latest GitHub release has an invalid version tag.', 'game-cure-studio' ) );
 		return false;
 	}
 
 	$release = array(
-		'version' => preg_replace( '/^v/i', '', sanitize_text_field( $data['tag_name'] ) ),
-		'url'     => esc_url_raw( $data['html_url'] ),
-		'package' => $package_url,
+		'version' => sanitize_text_field( $version ),
+		'url'     => $release_url,
+		'package' => 'https://github.com/MohammadZain/mobile-arcade-landing-theme-4e8c1a7d/releases/download/' . rawurlencode( $tag ) . '/game-cure-studio.zip',
 	);
 
 	set_transient( 'gcs_github_latest_release', $release, 30 * MINUTE_IN_SECONDS );
