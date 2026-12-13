@@ -7,21 +7,35 @@
 
 get_header();
 $theme_uri = get_template_directory_uri();
+$hero_defaults = array(
+	'eyebrow'             => 'Independent mobile game studio',
+	'heading'             => 'Built for the thrill of the next',
+	'heading_highlight'   => 'level.',
+	'description'         => 'We create action-packed mobile worlds made for quick escapes, big moments, and one-more-round kind of fun.',
+	'primary_button_text' => 'Explore our games',
+	'primary_button_url'  => '#games',
+	'google_play_url'     => 'https://play.google.com/store/apps/dev?id=8291642527152064706&hl=en',
+	'note'                => 'Made for mobile. Ready when you are.',
+);
+$hero_text = get_option( 'gcplugin_homepage_hero', array() );
+$hero_text = wp_parse_args( is_array( $hero_text ) ? $hero_text : array(), $hero_defaults );
 ?>
 <main id="main">
 	<section class="hero">
 		<div class="wrap hero-grid">
 			<div class="hero-content">
-				<span class="eyebrow"><?php esc_html_e( 'Independent mobile game studio', 'game-cure-studio' ); ?></span>
-				<h1><?php esc_html_e( 'Built for the thrill of the next', 'game-cure-studio' ); ?> <em><?php esc_html_e( 'level.', 'game-cure-studio' ); ?></em></h1>
-				<p class="hero-copy"><?php esc_html_e( 'We create action-packed mobile worlds made for quick escapes, big moments, and one-more-round kind of fun.', 'game-cure-studio' ); ?></p>
+				<span class="eyebrow"><?php echo esc_html( $hero_text['eyebrow'] ); ?></span>
+				<h1><?php echo esc_html( $hero_text['heading'] ); ?> <em><?php echo esc_html( $hero_text['heading_highlight'] ); ?></em></h1>
+				<p class="hero-copy"><?php echo esc_html( $hero_text['description'] ); ?></p>
 				<div class="hero-actions">
-					<a class="button" href="#games"><?php esc_html_e( 'Explore our games', 'game-cure-studio' ); ?><span class="button-arrow" aria-hidden="true">↓</span></a>
-					<a class="google-play-badge-link" href="https://play.google.com/store/apps/dev?id=8291642527152064706&amp;hl=en" target="_blank" rel="noopener noreferrer">
+					<a class="button" href="<?php echo esc_url( $hero_text['primary_button_url'] ); ?>"><?php echo esc_html( $hero_text['primary_button_text'] ); ?><span class="button-arrow" aria-hidden="true">↓</span></a>
+					<a class="google-play-badge-link" href="<?php echo esc_url( $hero_text['google_play_url'] ); ?>" target="_blank" rel="noopener noreferrer">
 						<img class="google-play-badge" src="<?php echo esc_url( $theme_uri . '/assets/images/google-play-badge.png' ); ?>" alt="<?php esc_attr_e( 'Get it on Google Play', 'game-cure-studio' ); ?>" width="262" height="77">
 					</a>
 				</div>
-				<div class="hero-note"><span class="note-dot" aria-hidden="true"></span><?php esc_html_e( 'Made for mobile. Ready when you are.', 'game-cure-studio' ); ?></div>
+				<?php if ( '' !== $hero_text['note'] ) : ?>
+					<div class="hero-note"><span class="note-dot" aria-hidden="true"></span><?php echo esc_html( $hero_text['note'] ); ?></div>
+				<?php endif; ?>
 			</div>
 			<div class="hero-art">
 				<?php

@@ -4,7 +4,7 @@ A responsive classic WordPress theme for the Game Cure Studio 3D landing page. I
 The theme serves the bundled `app-ads.txt` at the site root (`https://gamecurestudio.com/app-ads.txt`) through WordPress.
 
 The public source repository is [site-7d3q9m2x](https://github.com/MohammadZain/site-7d3q9m2x). The theme checks its latest GitHub release and offers newer versions through the WordPress theme updater, with a short cache for release discovery.
-When GCPlugin is active and a featured game is configured, the homepage hero displays the game details managed in **GC-Plugin**. Featured photos are cropped to a square (1:1) in the hero. Without a configured game, the theme keeps its built-in featured game.
+The homepage hero text and links are managed in **GC-Plugin**. When GCPlugin is active and a featured game is configured, the hero also displays that game's details. Featured photos are cropped to a square (1:1) in the hero. Without a configured game, the theme keeps its built-in featured game.
 Use **Appearance → Themes → Check for theme updates** to bypass cached release data and force an immediate GitHub check.
 
 ## Install
