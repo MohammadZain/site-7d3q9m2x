@@ -1,6 +1,6 @@
 # Game Cure Studio WordPress Theme
 
-A responsive classic WordPress theme for the Game Cure Studio 3D landing page. It includes the supplied studio logo and Google Play badge, a black-and-teal palette, square Google Play app icons, a custom home page, a privacy policy page linked in the footer, and mobile navigation.
+A responsive classic WordPress theme for the Game Cure Studio 3D landing page. It includes the supplied studio logo and Google Play badge, a black-and-teal palette, square Google Play app icons, a custom home page, a privacy policy page linked in the footer, and collapsible tablet/mobile navigation. Embedded media, tables, and long text in WordPress page content adapt to narrow screens.
 The theme serves the bundled `app-ads.txt` at the site root (`https://gamecurestudio.com/app-ads.txt`) through WordPress.
 
 The public source repository is [site-7d3q9m2x](https://github.com/MohammadZain/site-7d3q9m2x). The theme checks its latest GitHub release and offers newer versions through the WordPress theme updater, with a short cache for release discovery.

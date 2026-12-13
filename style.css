@@ -3,7 +3,7 @@ Theme Name: Game Cure Studio
 Theme URI: https://gamecurestudio.com/
 Author: Game Cure Studio 3D
 Description: A responsive studio landing page for Game Cure Studio and its mobile games.
-Version: 1.0.39
+Version: 1.0.40
 Update URI: https://github.com/MohammadZain/site-7d3q9m2x
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -891,6 +891,29 @@ svg {
 	height: auto;
 }
 
+.content-main .entry-content {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.content-main .entry-content iframe,
+.content-main .entry-content video,
+.content-main .entry-content embed,
+.content-main .entry-content object {
+	max-width: 100%;
+}
+
+.content-main .entry-content table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.content-main .entry-content pre {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
 .news-main {
 	padding: 80px 0;
 }
@@ -1177,28 +1200,15 @@ svg {
 
 	.about-grid {
 		gap: 38px;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
 	}
 
 	.studio-values {
-		grid-template-columns: 1fr;
-	}
-}
-
-@media (max-width: 1000px) {
-	.games-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.player-count-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (max-width: 720px) {
-	.wrap {
-		width: min(var(--gcs-width), calc(100% - 36px));
-	}
-
+@media (max-width: 850px) {
 	.header-inner {
 		min-height: 72px;
 	}
@@ -1238,6 +1248,22 @@ svg {
 
 	.primary-navigation .header-cta {
 		width: 100%;
+	}
+}
+
+@media (max-width: 1000px) {
+	.games-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.player-count-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 720px) {
+	.wrap {
+		width: min(var(--gcs-width), calc(100% - 36px));
 	}
 
 	.hero {
