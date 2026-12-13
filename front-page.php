@@ -15,6 +15,10 @@ $hero_defaults = array(
 	'primary_button_text' => 'Explore our games',
 	'primary_button_url'  => '#games',
 	'note'                => 'Made for mobile. Ready when you are.',
+	'games_section_eyebrow'        => 'Pick your next mission',
+	'games_section_heading_line_1' => 'Games made to',
+	'games_section_heading_line_2' => 'jump right into.',
+	'games_section_description'    => 'From high-speed pursuits to covert operations, choose your kind of action and take it with you.',
 	'worldwide_active_players' => 10,
 	'total_installs'      => 60000,
 	'games_on_google_play' => 2,
@@ -36,7 +40,7 @@ $homepage_counters = array(
 		'suffix' => '+',
 	),
 	array(
-		'label'  => __( 'Games on Google Play', 'game-cure-studio' ),
+		'label'  => __( 'Total Games', 'game-cure-studio' ),
 		'value'  => absint( $hero_text['games_on_google_play'] ),
 		'start'  => 0,
 		'suffix' => '+',
@@ -49,6 +53,35 @@ $homepage_counters = array(
 	),
 );
 $managed_games = get_option( 'gcplugin_games', false );
+if ( is_array( $managed_games ) ) {
+	$ordered_games = array();
+	$original_order = 0;
+	foreach ( $managed_games as $game ) {
+		$default_order = $original_order + 1;
+		$display_order = is_array( $game ) && isset( $game['display_order'] ) && is_scalar( $game['display_order'] )
+			? max( 1, absint( $game['display_order'] ) )
+			: $default_order;
+		$ordered_games[] = array(
+			'game'           => $game,
+			'display_order'  => $display_order,
+			'original_order' => $original_order,
+		);
+		++$original_order;
+	}
+	usort(
+		$ordered_games,
+		function ( $left, $right ) {
+			if ( $left['display_order'] === $right['display_order'] ) {
+				return $left['original_order'] <=> $right['original_order'];
+			}
+			return $left['display_order'] <=> $right['display_order'];
+		}
+	);
+	$managed_games = array();
+	foreach ( $ordered_games as $ordered_game ) {
+		$managed_games[] = $ordered_game['game'];
+	}
+}
 ?>
 <main id="main">
 	<section class="hero">
@@ -109,10 +142,10 @@ $managed_games = get_option( 'gcplugin_games', false );
 		<div class="wrap">
 			<div class="section-heading">
 				<div>
-					<span class="eyebrow"><?php esc_html_e( 'Pick your next mission', 'game-cure-studio' ); ?></span>
-					<h2><?php esc_html_e( 'Games made to', 'game-cure-studio' ); ?><br><?php esc_html_e( 'jump right into.', 'game-cure-studio' ); ?></h2>
+					<span class="eyebrow"><?php echo esc_html( $hero_text['games_section_eyebrow'] ); ?></span>
+					<h2><?php echo esc_html( $hero_text['games_section_heading_line_1'] ); ?><br><?php echo esc_html( $hero_text['games_section_heading_line_2'] ); ?></h2>
 				</div>
-				<p><?php esc_html_e( 'From high-speed pursuits to covert operations, choose your kind of action and take it with you.', 'game-cure-studio' ); ?></p>
+				<p><?php echo esc_html( $hero_text['games_section_description'] ); ?></p>
 			</div>
 
 			<div class="games-grid">
