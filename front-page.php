@@ -123,7 +123,9 @@ $managed_games = get_option( 'gcplugin_games', false );
 						<p><?php esc_html_e( 'Outsmart the cops in a fast-paced pursuit. Dodge roadblocks, choose your ride, and see how long you can stay ahead.', 'game-cure-studio' ); ?></p>
 						<div class="game-bottom">
 							<?php echo gcs_render_platform_icons( array( 'android' ) ); ?>
-							<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.carchasesim&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
+							<div class="game-card-links">
+								<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.carchasesim&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -139,7 +141,9 @@ $managed_games = get_option( 'gcplugin_games', false );
 						<p><?php esc_html_e( 'Gear up for tactical missions, build your loadout, and take on 3D combat wherever you are — no Wi-Fi needed.', 'game-cure-studio' ); ?></p>
 						<div class="game-bottom">
 							<?php echo gcs_render_platform_icons( array( 'android' ) ); ?>
-							<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.bio.ops.commando&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
+							<div class="game-card-links">
+								<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.bio.ops.commando&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
+							</div>
 						</div>
 					</div>
 				</article>

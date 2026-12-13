@@ -3,7 +3,7 @@ Theme Name: Game Cure Studio
 Theme URI: https://gamecurestudio.com/
 Author: Game Cure Studio 3D
 Description: A responsive studio landing page for Game Cure Studio and its mobile games.
-Version: 1.0.22
+Version: 1.0.23
 Update URI: https://github.com/MohammadZain/site-7d3q9m2x
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -434,7 +434,9 @@ svg {
 }
 
 .game-card {
+	display: flex;
 	overflow: hidden;
+	flex-direction: column;
 	border: 1px solid var(--gcs-line);
 	border-radius: var(--gcs-radius);
 	background: var(--gcs-panel);
@@ -449,6 +451,7 @@ svg {
 .game-art {
 	position: relative;
 	overflow: hidden;
+	flex: 0 0 auto;
 	aspect-ratio: 1 / 1;
 	background: #070a08;
 }
@@ -481,7 +484,10 @@ svg {
 }
 
 .game-info {
-	padding: 24px 25px 25px;
+	display: flex;
+	padding: 22px;
+	flex: 1;
+	flex-direction: column;
 }
 
 .game-meta {
@@ -503,25 +509,28 @@ svg {
 }
 
 .game-info h3 {
+	min-height: 2.4em;
 	margin: 0 0 8px;
-	font-size: 25px;
+	font-size: 22px;
 	letter-spacing: -0.04em;
+	line-height: 1.2;
 }
 
 .game-info p {
-	min-height: 52px;
+	min-height: 5.5em;
 	margin: 0;
 	color: var(--gcs-muted);
 	font-size: 14px;
+	line-height: 1.5;
 }
 
 .game-bottom {
 	display: flex;
-	margin-top: 23px;
-	padding-top: 18px;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
+	margin-top: auto;
+	padding-top: 16px;
+	align-items: stretch;
+	flex-direction: column;
+	gap: 13px;
 	border-top: 1px solid var(--gcs-line);
 }
 
@@ -562,11 +571,27 @@ svg {
 }
 
 .game-card-links {
+	display: grid;
+	width: 100%;
+	gap: 8px;
+}
+
+.game-card-links .text-link {
 	display: flex;
+	min-height: 38px;
+	padding: 8px 11px;
 	align-items: center;
-	justify-content: flex-end;
-	flex-wrap: wrap;
-	gap: 12px;
+	justify-content: space-between;
+	border: 1px solid var(--gcs-line);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.025);
+	font-size: 12px;
+	text-decoration: none;
+}
+
+.game-card-links .text-link:hover {
+	border-color: rgba(99, 239, 196, 0.38);
+	background: rgba(99, 239, 196, 0.06);
 }
 
 .text-link {
