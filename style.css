@@ -3,7 +3,7 @@ Theme Name: Game Cure Studio
 Theme URI: https://gamecurestudio.com/
 Author: Game Cure Studio 3D
 Description: A responsive studio landing page for Game Cure Studio and its mobile games.
-Version: 1.0.29
+Version: 1.0.33
 Update URI: https://github.com/MohammadZain/site-7d3q9m2x
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -398,6 +398,52 @@ svg {
 	font-weight: 700;
 }
 
+.player-count-section {
+	padding: 0 0 42px;
+}
+
+.player-count-card {
+	display: flex;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 24px 32px;
+	align-items: center;
+	gap: 24px;
+	border: 1px solid rgba(0, 229, 160, 0.24);
+	border-radius: 18px;
+	background: linear-gradient(110deg, rgba(0, 229, 160, 0.08), rgba(255, 255, 255, 0.025));
+}
+
+.player-count-accent {
+	width: 3px;
+	align-self: stretch;
+	border-radius: 3px;
+	background: linear-gradient(var(--gcs-accent), rgba(0, 229, 160, 0.12));
+}
+
+.player-count-copy .eyebrow {
+	display: block;
+	margin-bottom: 8px;
+}
+
+.player-count-value {
+	margin: 0;
+	color: var(--gcs-accent);
+	font-size: clamp(40px, 6vw, 64px);
+	font-weight: 900;
+	letter-spacing: -0.06em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.player-count-label {
+	margin: 8px 0 0;
+	color: var(--gcs-paper);
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
 .section {
 	padding: 92px 0;
 }
@@ -789,7 +835,8 @@ svg {
 	background: var(--gcs-panel);
 }
 
-.content-main article.gcplugin-managed-page {
+.content-main article.gcplugin-managed-page,
+.content-main article.privacy-policy {
 	max-width: none;
 	padding: clamp(24px, 4vw, 42px);
 }
@@ -871,6 +918,23 @@ svg {
 	border: 1px solid var(--gcs-line);
 	border-radius: var(--gcs-radius);
 	background: var(--gcs-panel);
+}
+
+.news-latest-tag {
+	display: inline-flex;
+	width: fit-content;
+	margin-bottom: 14px;
+	padding: 6px 10px;
+	align-items: center;
+	border: 1px solid rgba(0, 229, 160, 0.35);
+	border-radius: 999px;
+	background: rgba(0, 229, 160, 0.1);
+	color: var(--gcs-accent-light);
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	line-height: 1.2;
+	text-transform: uppercase;
 }
 
 .news-card-image {
@@ -1187,6 +1251,15 @@ svg {
 
 	.section {
 		padding: 68px 0;
+	}
+
+	.player-count-section {
+		padding-bottom: 30px;
+	}
+
+	.player-count-card {
+		padding: 20px 22px;
+		gap: 18px;
 	}
 
 	.section-heading {

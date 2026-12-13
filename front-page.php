@@ -14,11 +14,12 @@ $hero_defaults = array(
 	'description'         => 'We create action-packed mobile worlds made for quick escapes, big moments, and one-more-round kind of fun.',
 	'primary_button_text' => 'Explore our games',
 	'primary_button_url'  => '#games',
-	'google_play_url'     => 'https://play.google.com/store/apps/dev?id=8291642527152064706&hl=en',
 	'note'                => 'Made for mobile. Ready when you are.',
+	'worldwide_active_players' => 10,
 );
 $hero_text = get_option( 'gcplugin_homepage_hero', array() );
 $hero_text = wp_parse_args( is_array( $hero_text ) ? $hero_text : array(), $hero_defaults );
+$worldwide_active_players = max( 10, absint( $hero_text['worldwide_active_players'] ) );
 $managed_games = get_option( 'gcplugin_games', false );
 ?>
 <main id="main">
@@ -30,9 +31,6 @@ $managed_games = get_option( 'gcplugin_games', false );
 				<p class="hero-copy"><?php echo esc_html( $hero_text['description'] ); ?></p>
 				<div class="hero-actions">
 					<a class="button" href="<?php echo esc_url( $hero_text['primary_button_url'] ); ?>"><?php echo esc_html( $hero_text['primary_button_text'] ); ?><span class="button-arrow" aria-hidden="true">↓</span></a>
-					<a class="google-play-badge-link" href="<?php echo esc_url( $hero_text['google_play_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-						<img class="google-play-badge" src="<?php echo esc_url( $theme_uri . '/assets/images/google-play-badge.png' ); ?>" alt="<?php esc_attr_e( 'Get it on Google Play', 'game-cure-studio' ); ?>" width="262" height="77">
-					</a>
 				</div>
 				<?php if ( '' !== $hero_text['note'] ) : ?>
 					<div class="hero-note"><span class="note-dot" aria-hidden="true"></span><?php echo esc_html( $hero_text['note'] ); ?></div>
@@ -56,6 +54,21 @@ $managed_games = get_option( 'gcplugin_games', false );
 					<?php
 				endif;
 				?>
+			</div>
+		</div>
+	</section>
+
+	<section class="player-count-section" aria-label="<?php esc_attr_e( 'Game Cure Studio community', 'game-cure-studio' ); ?>">
+		<div class="wrap">
+			<div class="player-count-card">
+				<span class="player-count-accent" aria-hidden="true"></span>
+				<div class="player-count-copy">
+					<span class="eyebrow"><?php esc_html_e( 'Game Cure Studio community', 'game-cure-studio' ); ?></span>
+					<p class="player-count-value">
+						<span data-player-counter data-target="<?php echo esc_attr( $worldwide_active_players ); ?>"><?php echo esc_html( number_format_i18n( $worldwide_active_players ) ); ?></span>
+					</p>
+					<p class="player-count-label"><?php esc_html_e( 'Active players worldwide', 'game-cure-studio' ); ?></p>
+				</div>
 			</div>
 		</div>
 	</section>

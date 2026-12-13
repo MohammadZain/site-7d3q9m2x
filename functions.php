@@ -187,6 +187,16 @@ function gcs_enqueue_assets() {
 		$theme->get( 'Version' ),
 		true
 	);
+
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'game-cure-studio-player-counter',
+			get_template_directory_uri() . '/assets/js/player-counter.js',
+			array(),
+			$theme->get( 'Version' ),
+			true
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'gcs_enqueue_assets' );
 

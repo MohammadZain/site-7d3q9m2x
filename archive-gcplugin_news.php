@@ -17,9 +17,13 @@ get_header();
 
 		<?php if ( have_posts() ) : ?>
 			<div class="news-grid">
+				<?php $news_item_index = 0; ?>
 				<?php while ( have_posts() ) : ?>
 					<?php the_post(); ?>
 					<article <?php post_class( 'news-card' ); ?>>
+						<?php if ( ! is_paged() && 0 === $news_item_index ) : ?>
+							<span class="news-latest-tag"><?php esc_html_e( 'Latest News', 'game-cure-studio' ); ?></span>
+						<?php endif; ?>
 						<?php if ( has_post_thumbnail() ) : ?>
 							<a class="news-card-image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Read %s', 'game-cure-studio' ), get_the_title() ) ); ?>">
 								<?php the_post_thumbnail( 'large', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
@@ -33,6 +37,7 @@ get_header();
 							<span aria-hidden="true">↗</span>
 						</a>
 					</article>
+					<?php ++$news_item_index; ?>
 				<?php endwhile; ?>
 			</div>
 
