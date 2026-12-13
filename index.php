@@ -12,7 +12,7 @@ get_header();
 		<?php if ( have_posts() ) : ?>
 			<?php while ( have_posts() ) : ?>
 				<?php the_post(); ?>
-				<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+				<article id="post-<?php the_ID(); ?>" <?php post_class( '1' === get_post_meta( get_the_ID(), '_gcplugin_managed_page', true ) ? 'gcplugin-managed-page' : '' ); ?>>
 					<header class="entry-header">
 						<?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
 						<p class="entry-meta"><?php echo esc_html( get_the_date() ); ?></p>
