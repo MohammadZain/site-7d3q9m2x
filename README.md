@@ -8,6 +8,7 @@ The homepage hero text and links are managed in **GC-Plugin**. When GCPlugin is 
 
 The homepage Games section displays four cards per row on wide screens, two per row on tablets, and one per row on mobile. GC-Plugin game cards display selected Android, iOS, and Steam availability as accessible platform icons.
 The Studio section includes a **Full Story** button linking to `https://gamecurestudio.com/ourstory`.
+With GC-Plugin active, the `/news/` archive uses the theme's News layout, shows 10 items per page with numbered pagination, and provides matching single-news pages.
 Use **Appearance → Themes → Check for theme updates** to bypass cached release data and force an immediate GitHub check.
 
 ## Install

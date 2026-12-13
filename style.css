@@ -3,7 +3,7 @@ Theme Name: Game Cure Studio
 Theme URI: https://gamecurestudio.com/
 Author: Game Cure Studio 3D
 Description: A responsive studio landing page for Game Cure Studio and its mobile games.
-Version: 1.0.24
+Version: 1.0.25
 Update URI: https://github.com/MohammadZain/site-7d3q9m2x
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -542,21 +542,22 @@ svg {
 
 .game-platform-icon {
 	display: inline-flex;
-	width: 22px;
 	height: 22px;
+	flex: 0 0 auto;
+	align-items: center;
 	color: #c0c6ce;
 }
 
 .game-platform-icon svg {
 	display: block;
-	width: 100%;
 	height: 100%;
+	width: auto;
 }
 
 .game-platform-icon img {
 	display: block;
-	width: 100%;
 	height: 100%;
+	width: auto;
 	object-fit: contain;
 	filter: brightness(0) invert(1);
 }
@@ -824,6 +825,183 @@ svg {
 	height: auto;
 }
 
+.news-main {
+	padding: 80px 0;
+}
+
+.news-heading {
+	max-width: 760px;
+	margin: 0 auto 42px;
+	text-align: center;
+}
+
+.news-heading h1 {
+	margin: 14px 0;
+	font-size: clamp(38px, 6vw, 64px);
+	letter-spacing: -0.06em;
+	line-height: 1;
+}
+
+.news-heading p {
+	max-width: 600px;
+	margin: 0 auto;
+	color: var(--gcs-muted);
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.news-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.content-main .news-grid .news-card {
+	display: flex;
+	max-width: none;
+	min-height: 270px;
+	margin: 0;
+	padding: 24px;
+	flex-direction: column;
+	border: 1px solid var(--gcs-line);
+	border-radius: var(--gcs-radius);
+	background: var(--gcs-panel);
+}
+
+.news-date {
+	margin: 0;
+	color: var(--gcs-accent-light);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.news-card h2 {
+	margin: 12px 0;
+	font-size: clamp(20px, 2.2vw, 27px);
+}
+
+.news-card h2 a {
+	color: var(--gcs-paper);
+	text-decoration: none;
+}
+
+.news-card h2 a:hover {
+	color: var(--gcs-accent-light);
+}
+
+.news-excerpt {
+	color: var(--gcs-muted);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.news-excerpt p {
+	margin: 0;
+}
+
+.news-read-more {
+	display: flex;
+	margin-top: auto;
+	padding-top: 20px;
+	align-items: center;
+	justify-content: space-between;
+	color: var(--gcs-accent);
+	font-size: 13px;
+	font-weight: 800;
+	text-decoration: none;
+}
+
+.news-pagination {
+	margin-top: 34px;
+}
+
+.news-pagination .nav-links {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.news-pagination .page-numbers {
+	display: inline-flex;
+	min-width: 40px;
+	height: 40px;
+	padding: 0 10px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--gcs-line);
+	border-radius: 8px;
+	color: var(--gcs-paper);
+	text-decoration: none;
+}
+
+.news-pagination .page-numbers.current {
+	border-color: var(--gcs-accent);
+	background: var(--gcs-accent);
+	color: #001d13;
+}
+
+.news-pagination a.page-numbers:hover {
+	border-color: var(--gcs-accent-light);
+	color: var(--gcs-accent-light);
+}
+
+.news-empty {
+	padding: 42px;
+	border: 1px solid var(--gcs-line);
+	border-radius: var(--gcs-radius);
+	background: var(--gcs-panel);
+	text-align: center;
+}
+
+.news-empty p {
+	color: var(--gcs-muted);
+}
+
+.content-main .news-single {
+	max-width: 860px;
+	padding: 32px;
+}
+
+.news-back {
+	display: inline-flex;
+	margin-bottom: 25px;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 800;
+	text-decoration: none;
+}
+
+.news-single-header {
+	margin-bottom: 30px;
+}
+
+.news-single-header h1 {
+	margin: 12px 0 0;
+	font-size: clamp(34px, 5vw, 54px);
+	letter-spacing: -0.055em;
+}
+
+.news-single .entry-content {
+	color: #dce4df;
+	font-size: 16px;
+	line-height: 1.75;
+}
+
+.news-single .entry-content h2,
+.news-single .entry-content h3 {
+	margin-top: 1.6em;
+}
+
+.news-single .entry-content img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 12px;
+}
+
 .screen-reader-text {
 	position: absolute !important;
 	overflow: hidden;
@@ -962,6 +1140,18 @@ svg {
 
 	.games-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.news-main {
+		padding: 56px 0;
+	}
+
+	.news-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.content-main .news-single {
+		padding: 24px;
 	}
 
 	.game-info p {

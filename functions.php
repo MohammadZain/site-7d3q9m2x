@@ -203,6 +203,7 @@ function gcs_primary_menu_fallback() {
 	?>
 	<ul class="nav-links">
 		<li><a href="<?php echo esc_url( home_url( '/#games' ) ); ?>"><?php esc_html_e( 'Our Games', 'game-cure-studio' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/news/' ) ); ?>"><?php esc_html_e( 'News', 'game-cure-studio' ); ?></a></li>
 		<li><a href="<?php echo esc_url( home_url( '/#studio' ) ); ?>"><?php esc_html_e( 'The Studio', 'game-cure-studio' ); ?></a></li>
 		<li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Get in the Game', 'game-cure-studio' ); ?></a></li>
 	</ul>
