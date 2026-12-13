@@ -20,6 +20,11 @@ $news_archive_url = get_post_type_archive_link( 'gcplugin_news' );
 					<p class="news-date"><?php echo esc_html( get_the_date() ); ?></p>
 					<h1><?php the_title(); ?></h1>
 				</header>
+				<?php if ( has_post_thumbnail() ) : ?>
+					<figure class="news-featured-image">
+						<?php the_post_thumbnail( 'large', array( 'decoding' => 'async' ) ); ?>
+					</figure>
+				<?php endif; ?>
 				<div class="entry-content"><?php the_content(); ?></div>
 			</article>
 		<?php endwhile; ?>

@@ -12,7 +12,7 @@ get_header();
 		<header class="news-heading">
 			<span class="eyebrow"><?php esc_html_e( 'Game Cure Studio', 'game-cure-studio' ); ?></span>
 			<h1><?php esc_html_e( 'News', 'game-cure-studio' ); ?></h1>
-			<p><?php esc_html_e( 'Updates, announcements, and stories from Game Cure Studio.', 'game-cure-studio' ); ?></p>
+			<p><?php esc_html_e( 'Explore the games we build, the people behind them, and the ideas shaping Game Cure Studio.', 'game-cure-studio' ); ?></p>
 		</header>
 
 		<?php if ( have_posts() ) : ?>
@@ -20,6 +20,11 @@ get_header();
 				<?php while ( have_posts() ) : ?>
 					<?php the_post(); ?>
 					<article <?php post_class( 'news-card' ); ?>>
+						<?php if ( has_post_thumbnail() ) : ?>
+							<a class="news-card-image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Read %s', 'game-cure-studio' ), get_the_title() ) ); ?>">
+								<?php the_post_thumbnail( 'large', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
+							</a>
+						<?php endif; ?>
 						<p class="news-date"><?php echo esc_html( get_the_date() ); ?></p>
 						<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 						<div class="news-excerpt"><?php the_excerpt(); ?></div>
