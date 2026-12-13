@@ -51,16 +51,16 @@ function gcs_render_platform_icons( $platforms ) {
 
 	$icons = array(
 		'android' => array(
-			'label' => __( 'Android', 'game-cure-studio' ),
-			'svg'   => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5h10a1 1 0 0 1 1 1v6.2a1.3 1.3 0 0 1-1.3 1.3h-1v2.1a1 1 0 0 1-2 0V17h-3.4v2.1a1 1 0 0 1-2 0V17h-1A1.3 1.3 0 0 1 6 15.7V9.5a1 1 0 0 1 1-1Z"/><path d="m7.7 6.7-1-1.5m9.6 1.5 1-1.5M6 10H4.8v4H6m12-4h1.2v4H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.3" cy="11.5" r=".7" fill="#080b09"/><circle cx="14.7" cy="11.5" r=".7" fill="#080b09"/></svg>',
+			'label'  => __( 'Google Play', 'game-cure-studio' ),
+			'markup' => '<img src="' . esc_url( get_template_directory_uri() . '/assets/images/google-play-platform-icon.png' ) . '" alt="" aria-hidden="true">',
 		),
 		'ios'     => array(
-			'label' => __( 'iOS', 'game-cure-studio' ),
-			'svg'   => '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.1"/><path d="M10 5h4m-4 14h4"/></svg>',
+			'label'  => __( 'iOS', 'game-cure-studio' ),
+			'markup' => '<img src="' . esc_url( get_template_directory_uri() . '/assets/images/ios-platform-icon.png' ) . '" alt="" aria-hidden="true">',
 		),
 		'steam'   => array(
-			'label' => __( 'Steam', 'game-cure-studio' ),
-			'svg'   => '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16.3" cy="7.2" r="4.3"/><circle cx="6.3" cy="17.5" r="2.4"/><circle cx="13.8" cy="12.7" r="1.5"/><path d="m8.4 16.3 4.2-2.7"/></svg>',
+			'label'  => __( 'Steam', 'game-cure-studio' ),
+			'markup' => '<img src="' . esc_url( get_template_directory_uri() . '/assets/images/steam-platform-icon.png' ) . '" alt="" aria-hidden="true">',
 		),
 	);
 	$selected = array();
@@ -84,7 +84,7 @@ function gcs_render_platform_icons( $platforms ) {
 
 	$html = '<div class="game-platform-icons" role="group" aria-label="' . esc_attr__( 'Available platforms', 'game-cure-studio' ) . '">';
 	foreach ( $selected as $key => $icon ) {
-		$html .= '<span class="game-platform-icon platform-' . esc_attr( $key ) . '" role="img" aria-label="' . esc_attr( $icon['label'] ) . '" title="' . esc_attr( $icon['label'] ) . '">' . $icon['svg'] . '</span>';
+		$html .= '<span class="game-platform-icon platform-' . esc_attr( $key ) . '" role="img" aria-label="' . esc_attr( $icon['label'] ) . '" title="' . esc_attr( $icon['label'] ) . '">' . $icon['markup'] . '</span>';
 	}
 	$html .= '</div>';
 
