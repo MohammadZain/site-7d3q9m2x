@@ -19,6 +19,7 @@ $hero_defaults = array(
 );
 $hero_text = get_option( 'gcplugin_homepage_hero', array() );
 $hero_text = wp_parse_args( is_array( $hero_text ) ? $hero_text : array(), $hero_defaults );
+$managed_games = get_option( 'gcplugin_games', false );
 ?>
 <main id="main">
 	<section class="hero">
@@ -70,6 +71,49 @@ $hero_text = wp_parse_args( is_array( $hero_text ) ? $hero_text : array(), $hero
 			</div>
 
 			<div class="games-grid">
+				<?php if ( is_array( $managed_games ) ) : ?>
+					<?php foreach ( $managed_games as $game ) : ?>
+						<?php
+						if ( ! is_array( $game ) || empty( $game['title'] ) || empty( $game['image_id'] ) ) {
+							continue;
+						}
+
+						$game_image = wp_get_attachment_image_url( absint( $game['image_id'] ), 'large' );
+						if ( ! $game_image ) {
+							continue;
+						}
+
+						$game_description = isset( $game['description'] ) ? $game['description'] : '';
+						$game_platforms   = isset( $game['platforms'] ) ? $game['platforms'] : '';
+						$game_play_url    = isset( $game['play_url'] ) ? $game['play_url'] : '';
+						$game_privacy_url = isset( $game['privacy_url'] ) ? $game['privacy_url'] : '';
+						?>
+						<article class="game-card">
+							<div class="game-art">
+								<img src="<?php echo esc_url( $game_image ); ?>" alt="<?php echo esc_attr( $game['title'] ); ?>" width="512" height="512" loading="lazy">
+							</div>
+							<div class="game-info">
+								<h3><?php echo esc_html( $game['title'] ); ?></h3>
+								<?php if ( '' !== $game_description ) : ?>
+									<p><?php echo esc_html( $game_description ); ?></p>
+								<?php endif; ?>
+								<div class="game-bottom">
+									<?php if ( '' !== $game_platforms ) : ?>
+										<span class="game-platform game-platform-badge"><?php echo esc_html( $game_platforms ); ?></span>
+									<?php endif; ?>
+									<div class="game-card-links">
+										<?php if ( '' !== $game_play_url ) : ?>
+											<a class="text-link" href="<?php echo esc_url( $game_play_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
+										<?php endif; ?>
+										<?php if ( '' !== $game_privacy_url ) : ?>
+											<a class="text-link" href="<?php echo esc_url( $game_privacy_url ); ?>"><?php esc_html_e( 'Privacy Policy', 'game-cure-studio' ); ?></a>
+										<?php endif; ?>
+									</div>
+								</div>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				<?php else : ?>
 				<article class="game-card">
 					<div class="game-art">
 						<img src="https://play-lh.googleusercontent.com/YhmFzLcHcrtwi5SWSXH66lBHi5t1napjm3tmNvXyWJloHOXVVdQowGbhK6OEnmEiCSOvYRMbpJk1MojKkXAk=s512-rw" alt="<?php esc_attr_e( 'CHASE app icon from Google Play', 'game-cure-studio' ); ?>" width="512" height="512" loading="lazy">
@@ -101,6 +145,7 @@ $hero_text = wp_parse_args( is_array( $hero_text ) ? $hero_text : array(), $hero
 						</div>
 					</div>
 				</article>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>

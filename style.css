@@ -3,7 +3,7 @@ Theme Name: Game Cure Studio
 Theme URI: https://gamecurestudio.com/
 Author: Game Cure Studio 3D
 Description: A responsive studio landing page for Game Cure Studio and its mobile games.
-Version: 1.0.17
+Version: 1.0.18
 Update URI: https://github.com/MohammadZain/site-7d3q9m2x
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -528,6 +528,23 @@ svg {
 .game-platform {
 	color: #c0c6ce;
 	font-size: 11px;
+}
+
+.game-platform-badge {
+	display: inline-flex;
+	padding: 5px 9px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	color: #c0c6ce;
+	font-size: 10px;
+}
+
+.game-card-links {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 12px;
 }
 
 .text-link {
