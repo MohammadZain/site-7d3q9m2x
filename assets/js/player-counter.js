@@ -13,10 +13,13 @@
 
 	counters.forEach(function (counter) {
 		var target = parseInt(counter.getAttribute('data-target'), 10);
-		var start = 10;
+		var start = parseInt(counter.getAttribute('data-start'), 10);
 
-		if (!Number.isFinite(target) || target < start) {
+		if (!Number.isFinite(target) || target < 0) {
 			return;
+		}
+		if (!Number.isFinite(start) || start < 0 || target < start) {
+			start = Math.min(10, target);
 		}
 
 		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

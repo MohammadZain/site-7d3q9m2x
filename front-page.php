@@ -16,10 +16,38 @@ $hero_defaults = array(
 	'primary_button_url'  => '#games',
 	'note'                => 'Made for mobile. Ready when you are.',
 	'worldwide_active_players' => 10,
+	'total_installs'      => 60000,
+	'games_on_google_play' => 2,
+	'phantom_combat_reviews' => 183,
 );
 $hero_text = get_option( 'gcplugin_homepage_hero', array() );
 $hero_text = wp_parse_args( is_array( $hero_text ) ? $hero_text : array(), $hero_defaults );
-$worldwide_active_players = max( 10, absint( $hero_text['worldwide_active_players'] ) );
+$homepage_counters = array(
+	array(
+		'label'  => __( 'Active players worldwide', 'game-cure-studio' ),
+		'value'  => max( 10, absint( $hero_text['worldwide_active_players'] ) ),
+		'start'  => 10,
+		'suffix' => '+',
+	),
+	array(
+		'label'  => __( 'Total installs', 'game-cure-studio' ),
+		'value'  => absint( $hero_text['total_installs'] ),
+		'start'  => 0,
+		'suffix' => '+',
+	),
+	array(
+		'label'  => __( 'Games on Google Play', 'game-cure-studio' ),
+		'value'  => absint( $hero_text['games_on_google_play'] ),
+		'start'  => 0,
+		'suffix' => '+',
+	),
+	array(
+		'label'  => __( 'Reviews', 'game-cure-studio' ),
+		'value'  => absint( $hero_text['phantom_combat_reviews'] ),
+		'start'  => 0,
+		'suffix' => '+',
+	),
+);
 $managed_games = get_option( 'gcplugin_games', false );
 ?>
 <main id="main">
@@ -60,15 +88,19 @@ $managed_games = get_option( 'gcplugin_games', false );
 
 	<section class="player-count-section" aria-label="<?php esc_attr_e( 'Game Cure Studio community', 'game-cure-studio' ); ?>">
 		<div class="wrap">
-			<div class="player-count-card">
-				<span class="player-count-accent" aria-hidden="true"></span>
-				<div class="player-count-copy">
-					<span class="eyebrow"><?php esc_html_e( 'Game Cure Studio community', 'game-cure-studio' ); ?></span>
-					<p class="player-count-value">
-						<span data-player-counter data-target="<?php echo esc_attr( $worldwide_active_players ); ?>"><?php echo esc_html( number_format_i18n( $worldwide_active_players ) ); ?></span>
-					</p>
-					<p class="player-count-label"><?php esc_html_e( 'Active players worldwide', 'game-cure-studio' ); ?></p>
-				</div>
+			<div class="player-count-heading">
+				<span class="eyebrow"><?php esc_html_e( 'Game Cure Studio community', 'game-cure-studio' ); ?></span>
+			</div>
+			<div class="player-count-grid">
+				<?php foreach ( $homepage_counters as $counter ) : ?>
+					<div class="player-count-card">
+						<span class="player-count-accent" aria-hidden="true"></span>
+						<p class="player-count-value">
+							<span data-player-counter data-start="<?php echo esc_attr( $counter['start'] ); ?>" data-target="<?php echo esc_attr( $counter['value'] ); ?>"><?php echo esc_html( number_format_i18n( $counter['value'] ) ); ?></span><span class="player-count-suffix"><?php echo esc_html( $counter['suffix'] ); ?></span>
+						</p>
+						<p class="player-count-label"><?php echo esc_html( $counter['label'] ); ?></p>
+					</div>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>
