@@ -24,11 +24,23 @@ $theme_uri = get_template_directory_uri();
 				<div class="hero-note"><span class="note-dot" aria-hidden="true"></span><?php esc_html_e( 'Made for mobile. Ready when you are.', 'game-cure-studio' ); ?></div>
 			</div>
 			<div class="hero-art">
+				<?php
+				$featured_game = shortcode_exists( 'gcplugin_featured_game' )
+					? do_shortcode( '[gcplugin_featured_game]' )
+					: '';
+
+				if ( $featured_game ) :
+					echo $featured_game;
+				else :
+					?>
 				<img src="https://play-lh.googleusercontent.com/YhmFzLcHcrtwi5SWSXH66lBHi5t1napjm3tmNvXyWJloHOXVVdQowGbhK6OEnmEiCSOvYRMbpJk1MojKkXAk=s512-rw" alt="<?php esc_attr_e( 'CHASE app icon from Google Play', 'game-cure-studio' ); ?>" width="512" height="512" fetchpriority="high">
 				<div class="hero-sticker">
 					<span class="sticker-icon" aria-hidden="true">⌁</span>
 					<div><span><?php esc_html_e( 'Featured game', 'game-cure-studio' ); ?></span><strong><?php esc_html_e( 'CHASE: Cops Chase Simulator', 'game-cure-studio' ); ?></strong></div>
 				</div>
+					<?php
+				endif;
+				?>
 			</div>
 		</div>
 	</section>
