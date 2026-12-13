@@ -84,7 +84,7 @@ $managed_games = get_option( 'gcplugin_games', false );
 						}
 
 						$game_description = isset( $game['description'] ) ? $game['description'] : '';
-						$game_platforms   = isset( $game['platforms'] ) ? $game['platforms'] : '';
+						$game_platforms   = isset( $game['platforms'] ) ? $game['platforms'] : array();
 						$game_play_url    = isset( $game['play_url'] ) ? $game['play_url'] : '';
 						$game_privacy_url = isset( $game['privacy_url'] ) ? $game['privacy_url'] : '';
 						?>
@@ -98,9 +98,7 @@ $managed_games = get_option( 'gcplugin_games', false );
 									<p><?php echo esc_html( $game_description ); ?></p>
 								<?php endif; ?>
 								<div class="game-bottom">
-									<?php if ( '' !== $game_platforms ) : ?>
-										<span class="game-platform game-platform-badge"><?php echo esc_html( $game_platforms ); ?></span>
-									<?php endif; ?>
+									<?php echo gcs_render_platform_icons( $game_platforms ); ?>
 									<div class="game-card-links">
 										<?php if ( '' !== $game_play_url ) : ?>
 											<a class="text-link" href="<?php echo esc_url( $game_play_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
@@ -124,7 +122,7 @@ $managed_games = get_option( 'gcplugin_games', false );
 						<h3><?php esc_html_e( 'Cops Chase Simulator', 'game-cure-studio' ); ?></h3>
 						<p><?php esc_html_e( 'Outsmart the cops in a fast-paced pursuit. Dodge roadblocks, choose your ride, and see how long you can stay ahead.', 'game-cure-studio' ); ?></p>
 						<div class="game-bottom">
-							<span class="game-platform"><?php esc_html_e( 'Available on Android', 'game-cure-studio' ); ?></span>
+							<?php echo gcs_render_platform_icons( array( 'android' ) ); ?>
 							<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.carchasesim&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
 						</div>
 					</div>
@@ -140,7 +138,7 @@ $managed_games = get_option( 'gcplugin_games', false );
 						<h3><?php esc_html_e( 'FPS Shooting 3D', 'game-cure-studio' ); ?></h3>
 						<p><?php esc_html_e( 'Gear up for tactical missions, build your loadout, and take on 3D combat wherever you are — no Wi-Fi needed.', 'game-cure-studio' ); ?></p>
 						<div class="game-bottom">
-							<span class="game-platform"><?php esc_html_e( 'Offline play available', 'game-cure-studio' ); ?></span>
+							<?php echo gcs_render_platform_icons( array( 'android' ) ); ?>
 							<a class="text-link" href="https://play.google.com/store/apps/details?id=com.gc.bio.ops.commando&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Play on Google Play', 'game-cure-studio' ); ?><span aria-hidden="true">↗</span></a>
 						</div>
 					</div>
