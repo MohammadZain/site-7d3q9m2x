@@ -7,6 +7,7 @@ The public source repository is [site-7d3q9m2x](https://github.com/MohammadZain/
 The homepage hero text and links are managed in **GC-Plugin**. When GCPlugin is active and a featured game is configured, the hero also displays that game's details. Featured photos are cropped to a square (1:1) in the hero. The optional **Top Bar Buttons** settings replace the theme navigation with configurable text links, and the **Games** settings manage the homepage game cards. GC-Plugin-created WordPress pages use the theme's regular page layout and header/footer. Without saved game-card settings, the theme keeps its built-in game cards.
 
 The homepage Games section displays four cards per row on wide screens, two per row on tablets, and one per row on mobile.
+The Studio section includes a **Full Story** button linking to `https://gamecurestudio.com/ourstory`.
 Use **Appearance → Themes → Check for theme updates** to bypass cached release data and force an immediate GitHub check.
 
 ## Install

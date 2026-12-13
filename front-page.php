@@ -164,7 +164,10 @@ $managed_games = get_option( 'gcplugin_games', false );
 					<div class="studio-value"><?php esc_html_e( 'Action in every session', 'game-cure-studio' ); ?></div>
 					<div class="studio-value"><?php esc_html_e( 'Built for players', 'game-cure-studio' ); ?></div>
 				</div>
-				<a class="button button-secondary" href="https://play.google.com/store/apps/dev?id=8291642527152064706&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See all our games', 'game-cure-studio' ); ?><span class="button-arrow" aria-hidden="true">↗</span></a>
+				<div class="about-actions">
+					<a class="button button-secondary" href="https://play.google.com/store/apps/dev?id=8291642527152064706&amp;hl=en" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See all our games', 'game-cure-studio' ); ?><span class="button-arrow" aria-hidden="true">↗</span></a>
+					<a class="button button-secondary" href="https://gamecurestudio.com/ourstory"><?php esc_html_e( 'Full Story', 'game-cure-studio' ); ?><span class="button-arrow" aria-hidden="true">↗</span></a>
+				</div>
 			</div>
 		</div>
 	</section>
